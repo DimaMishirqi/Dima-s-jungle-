@@ -1,0 +1,282 @@
+/* Page colors and jungle artwork */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #faf0d6;
+    background-image: url("images/background.png");
+    background-position: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    color: #39432b;
+    font-family: "Fredoka", "Trebuchet MS", sans-serif;
+    text-align: center;
+    min-height: 100vh;
+    display: grid;
+    /* These tracks match the sign and clearing in the artwork. */
+    grid-template-rows: 11.5vh 19vh 3.5vh 52vh 1fr;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+/* Wooden sign */
+header {
+    grid-row: 2;
+    width: 37%;
+    margin: auto;
+    color: #50351f;
+    line-height: 1.15;
+}
+
+header h1 {
+    font-family: "Chewy", "Trebuchet MS", sans-serif;
+    font-weight: 400;
+    font-size: min(3.4vw, 5.8vh, 3.8rem);
+}
+
+header h2 {
+    font-size: min(1.65vw, 2.9vh, 1.5rem);
+    font-weight: 500;
+}
+
+header p {
+    margin-top: 0.2em;
+    font-size: min(1.3vw, 2.35vh, 1.1rem);
+}
+
+/* Animal cards sit between the painted leaves. */
+main {
+    grid-row: 4;
+    width: 60%;
+    max-width: 72rem;
+    margin: 0 auto;
+}
+
+.animals {
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.animal-card {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    justify-items: center;
+    gap: 4px;
+    padding: 8px;
+    border: 1px solid #d9cbab;
+    border-radius: 16px;
+    box-shadow: 0 3px 8px #70563522;
+}
+
+/* Pastel card backgrounds in grid order. */
+#lioness {
+    background-color: rgba(248, 232, 200, 0.60);
+    /* Vanilla */
+}
+
+#monkey {
+    background-color: rgba(234, 221, 208, 0.60);
+    /* Oatmeal */
+}
+
+#elephant {
+    background-color: rgba(224, 234, 240, 0.60);
+    /* Powder blue */
+}
+
+#parrot {
+    background-color: rgba(243, 220, 216, 0.60);
+    /* Blush pink */
+}
+
+#koala {
+    background-color: rgba(232, 223, 237, 0.60);
+    /* Lilac */
+}
+
+#frog {
+    background-color: rgba(228, 236, 213, 0.60);
+    /* Pistachio */
+}
+
+#deer {
+    background-color: rgba(245, 224, 206, 0.60);
+    /* Apricot */
+}
+
+#giraffe {
+    background-color: rgba(247, 237, 206, 0.60);
+    /* Custard */
+}
+
+.animal-card img {
+    width: 100%;
+    /* Use the transparent top of each PNG to enlarge the painted animal. */
+    height: 128%;
+    align-self: end;
+    object-fit: contain;
+    object-position: center bottom;
+}
+
+#frog-img {
+    /* The frog sits lower in its PNG than the other animals. */
+    height: 150%;
+}
+
+.animal-card h2 {
+    font-size: min(2vw, 3.25vh, 1.8rem);
+    font-weight: 600;
+    line-height: 1;
+}
+
+/* Keyboard key and sound label */
+.card-labels {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35em;
+    font-size: min(1.35vw, 2.35vh, 1.05rem);
+    line-height: 1;
+}
+
+.letter,
+.sound {
+    padding: 0.24em 0.48em;
+    font-weight: 500;
+}
+
+.letter {
+    min-width: 1.65em;
+    border: 1px solid #b5be96;
+    border-radius: 5px;
+    background-color: #e5ebd2;
+    color: #354729;
+}
+
+.sound {
+    border-radius: 12px;
+    background-color: #f5e6ca;
+    color: #694525;
+}
+
+footer {
+    grid-row: 5;
+    align-self: center;
+    padding: 0 12px;
+    font-size: min(1.4vw, 2.4vh, 1.1rem);
+    font-weight: 500;
+}
+
+/* Give the cards room to scroll on narrower or short screens. */
+@media (max-width: 900px), (max-height: 399px) {
+    body {
+        display: flex;
+        flex-direction: column;
+        background-image: none;
+    }
+
+    header {
+        width: 100%;
+        height: 146px;
+        margin: 0;
+        padding: 48px 8px 18px;
+        background: url("images/background.png") center top / max(100%, 740px) 416px no-repeat;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    header h1 {
+        font-size: min(7.8vw, 1.75rem);
+    }
+
+    header h2 {
+        font-size: 1.13rem;
+    }
+
+    header p {
+        font-size: min(4.2vw, 0.94rem);
+    }
+
+    main {
+        width: 100%;
+        max-width: 46rem;
+        padding: 12px 14px 0;
+        margin: 0 auto;
+    }
+
+    .animals {
+        height: auto;
+        grid-template-rows: none;
+        grid-auto-rows: 176px;
+        gap: 12px;
+    }
+
+    .animal-card {
+        gap: 4px;
+        padding: 7px;
+    }
+
+    .animal-card h2 {
+        font-size: 1.25rem;
+    }
+
+    .card-labels {
+        font-size: 0.88rem;
+    }
+
+    footer {
+        width: 100%;
+        margin: auto 0 0;
+        padding: 14px 16px;
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 680px) {
+    .animals {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 360px) {
+    header {
+        height: 132px;
+        padding-top: 41px;
+        padding-bottom: 17px;
+        background-size: 650px 366px;
+    }
+
+    header h1 {
+        font-size: min(7.5vw, 1.5rem);
+    }
+
+    header h2 {
+        font-size: 1rem;
+    }
+
+    main {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .animals {
+        gap: 8px;
+    }
+}
+
+@media (max-width: 280px) {
+    .animals {
+        grid-template-columns: 1fr;
+    }
+}
+
